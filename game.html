@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -21,7 +22,7 @@
     <meta property="og:description" content="Choose Easy, Medium or Hard and solve sliding number puzzles before time runs out!">
     <meta property="og:image" content="https://george194-stack.github.io/PuzzleRush/preview.png">
     <meta property="og:image:alt" content="PuzzleRush sliding number puzzle game">
-    
+
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Play PuzzleRush – Free Sliding Number Puzzle">
@@ -30,28 +31,29 @@
 
     <link rel="stylesheet" href="style.css">
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoGame",
-  "name": "PuzzleRush - Online Sliding Number Puzzle",
-  "url": "https://george194-stack.github.io/PuzzleRush/game.html",
-  "description": "Play PuzzleRush online. Solve 3x3 Easy, 4x4 Medium and 5x5 Hard sliding number puzzles against the clock.",
-  "genre": "Puzzle",
-  "gamePlatform": "Web browser",
-  "applicationCategory": "Game",
-  "operatingSystem": "Any",
-  "playMode": "SinglePlayer",
-  "image": "https://george194-stack.github.io/PuzzleRush/preview.png",
-  "author": {
-    "@type": "Person",
-    "name": "PuzzleRush Developer"
-  }
-}
-</script>
+    <!-- VideoGame Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "PuzzleRush - Online Sliding Number Puzzle",
+      "url": "https://george194-stack.github.io/PuzzleRush/game.html",
+      "description": "Play PuzzleRush online. Solve 3x3 Easy, 4x4 Medium and 5x5 Hard sliding number puzzles against the clock.",
+      "genre": "Puzzle",
+      "gamePlatform": "Web browser",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "playMode": "SinglePlayer",
+      "image": "https://george194-stack.github.io/PuzzleRush/preview.png",
+      "author": {
+        "@type": "Person",
+        "name": "PuzzleRush Developer"
+      }
+    }
+    </script>
 
 </head>
- 
+
 <body>
 
 <header class="navbar">
@@ -109,25 +111,90 @@
 
     </section>
 
-<section class="leaderboard">
-    <h2>🏆 Top Players</h2>
-    <p>Fastest completion times for this difficulty</p>
+    <!-- How to Play Section -->
+    <section class="how-to-play">
 
-    <div class="leaderboard-entry">
-        <input
-            type="text"
-            id="playerName"
-            placeholder="Enter your player name"
-            maxlength="16"
-            autocomplete="off"
-        >
-        <button id="saveScore">Save Result</button>
-    </div>
+        <h2>How to Play PuzzleRush</h2>
 
-    <ol id="leaderboardList"></ol>
-    <p id="leaderboardMessage" aria-live="polite"></p>
-</section>
+        <p>
+            PuzzleRush is a free online sliding number puzzle game.
+            Your goal is to arrange all numbered tiles in the correct
+            order by moving them into the empty space before time runs out.
+        </p>
 
+        <h3>How the Game Works</h3>
+
+        <ol>
+            <li>Choose a difficulty level: Easy, Medium or Hard.</li>
+            <li>Look at the shuffled numbered tiles on the board.</li>
+            <li>Move tiles into the empty space to rearrange them.</li>
+            <li>Arrange the numbers in ascending order, starting with 1.</li>
+            <li>Complete the puzzle before the countdown reaches zero.</li>
+            <li>Try to finish with fewer moves and a faster time.</li>
+        </ol>
+
+        <h3>Choose Your Difficulty</h3>
+
+        <div class="difficulty-info">
+            <h4>Easy – 3×3 Puzzle</h4>
+            <p>
+                A beginner-friendly challenge with 8 numbered tiles
+                and 90 seconds to complete the puzzle.
+            </p>
+
+            <h4>Medium – 4×4 Puzzle</h4>
+            <p>
+                A more challenging board with 15 numbered tiles
+                and 4 minutes to solve it.
+            </p>
+
+            <h4>Hard – 5×5 Puzzle</h4>
+            <p>
+                The toughest challenge with 24 numbered tiles
+                and 8 minutes to complete the puzzle.
+            </p>
+        </div>
+
+        <h3>Tips for Solving Sliding Puzzles</h3>
+
+        <ul>
+            <li>Start by arranging the tiles in the correct order.</li>
+            <li>Plan your next moves before moving a tile.</li>
+            <li>Try to complete one row at a time.</li>
+            <li>Avoid moving correctly placed tiles unnecessarily.</li>
+            <li>Practice regularly to improve your speed and strategy.</li>
+        </ul>
+
+        <h3>Can You Beat Your Best Time?</h3>
+
+        <p>
+            Complete puzzles, track your moves, improve your personal
+            best time and compete with other players on the global
+            leaderboard. Challenge yourself and see how quickly you
+            can solve each difficulty level!
+        </p>
+
+    </section>
+
+    <!-- Global Leaderboard -->
+    <section class="leaderboard">
+        <h2>🏆 Top Players</h2>
+        <p>Fastest completion times for this difficulty</p>
+
+        <div class="leaderboard-entry">
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter your player name"
+                maxlength="16"
+                autocomplete="off"
+            >
+            <button id="saveScore">Save Result</button>
+        </div>
+
+        <ol id="leaderboardList"></ol>
+        <p id="leaderboardMessage" aria-live="polite"></p>
+    </section>
 
     <a href="index.html" class="back-home">← Back to Homepage</a>
 
@@ -140,5 +207,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="game.js"></script>
+
 </body>
 </html>

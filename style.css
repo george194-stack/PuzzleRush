@@ -702,3 +702,71 @@ footer {
         font-size: 1.6rem;
     }
 }
+
+/* How to Play Section */
+.how-to-play {
+    max-width: 900px;
+    margin: 70px auto;
+    padding: 30px;
+    background: #111525;
+    border: 1px solid #292e43;
+    border-radius: 16px;
+    color: #c4c8d8;
+    line-height: 1.8;
+}
+
+.how-to-play h2 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 25px;
+}
+
+.how-to-play h3 {
+    color: #8b9cff;
+    font-size: 1.3rem;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+.how-to-play h4 {
+    color: #ffffff;
+    font-size: 1.05rem;
+    margin-bottom: 5px;
+}
+
+.how-to-play p {
+    margin-bottom: 15px;
+}
+
+.how-to-play ol,
+.how-to-play ul {
+    padding-left: 25px;
+    margin-bottom: 20px;
+}
+
+.how-to-play li {
+    margin-bottom: 8px;
+}
+
+.difficulty-info {
+    background: #151827;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #292e43;
+}
+
+.difficulty-info h4:not(:first-child) {
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .how-to-play {
+        margin: 40px 15px;
+        padding: 20px;
+    }
+
+    .how-to-play h2 {
+        font-size: 1.6rem;
+    }
+}
