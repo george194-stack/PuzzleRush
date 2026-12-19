@@ -770,3 +770,53 @@ footer {
         font-size: 1.6rem;
     }
 }
+
+/* Play PuzzleRush Call to Action */
+.play-cta {
+    max-width: 900px;
+    margin: 45px auto;
+    padding: 40px 25px;
+    text-align: center;
+    background: linear-gradient(135deg, #151b35, #111525);
+    border: 1px solid #343d68;
+    border-radius: 16px;
+}
+
+.play-cta h2 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.play-cta p {
+    color: #c4c8d8;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.play-cta-button {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #687cff;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+.play-cta-button:hover {
+    background: #8291ff;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    .play-cta {
+        margin: 35px 15px;
+        padding: 30px 18px;
+    }
+
+    .play-cta h2 {
+        font-size: 1.5rem;
+    }
+}
