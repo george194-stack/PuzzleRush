@@ -1,4 +1,4 @@
- 
+
 // ========================================
 // PUZZLERUSH - SUPABASE CONNECTION
 // ========================================
@@ -25,6 +25,10 @@ let tick = null;
 let won = false;
 let lastResult = null;
 
+let sessionId = null;
+let startedAt = null;
+let moveHistory = [];
+
 const timeLimits = {
     3: 90,
     4: 240,
@@ -46,8 +50,9 @@ function getBest() {
 }
 
 function formatTime(seconds) {
-    const minutes = Math.floor(seconds / 60);
-    const remaining = seconds % 60;
+    const safeSeconds = Math.max(0, seconds);
+    const minutes = Math.floor(safeSeconds / 60);
+    const remaining = safeSeconds % 60;
 
     return minutes + ':' + String(remaining).padStart(2, '0');
 }
@@ -63,31 +68,43 @@ function updateBest() {
 // TIMER
 // ========================================
 
+function updateTimer() {
+    if (!startedAt || won) return;
+
+    const elapsed = Math.floor(
+        (Date.now() - startedAt) / 1000
+    );
+
+    secs = Math.max(0, timeLimits[n] - elapsed);
+
+    $('t').textContent = formatTime(secs);
+
+    const timer = $('t');
+
+    timer.classList.remove(
+        'timer-warning',
+        'timer-danger'
+    );
+
+    if (secs <= timeLimits[n] * 0.2) {
+        timer.classList.add('timer-danger');
+    } else if (secs <= timeLimits[n] * 0.5) {
+        timer.classList.add('timer-warning');
+    }
+
+    if (secs <= 0) {
+        lose();
+    }
+}
+
 function startTimer() {
-    if (tick || won) return;
+    if (tick || won || !startedAt) return;
 
-    tick = setInterval(() => {
-        secs--;
+    updateTimer();
 
-        $('t').textContent = formatTime(secs);
+    if (won) return;
 
-        const timer = $('t');
-
-        timer.classList.remove(
-            'timer-warning',
-            'timer-danger'
-        );
-
-        if (secs <= timeLimits[n] * 0.2) {
-            timer.classList.add('timer-danger');
-        } else if (secs <= timeLimits[n] * 0.5) {
-            timer.classList.add('timer-warning');
-        }
-
-        if (secs <= 0) {
-            lose();
-        }
-    }, 1000);
+    tick = setInterval(updateTimer, 250);
 }
 
 // ========================================
@@ -115,10 +132,10 @@ function build() {
             size === n
         );
 
-        button.addEventListener('click', () => {
+        button.addEventListener('click', async () => {
             n = size;
             build();
-            shuffle();
+            await shuffle();
         });
 
         sizes.appendChild(button);
@@ -128,50 +145,22 @@ function build() {
 }
 
 // ========================================
-// SHUFFLE PUZZLE
+// START NEW SERVER-GENERATED PUZZLE
 // ========================================
 
-function shuffle() {
+async function shuffle() {
     clearInterval(tick);
     tick = null;
 
-    grid = Array.from(
-        { length: n * n },
-        (_, i) => (i + 1) % (n * n)
-    );
+    won = true;
+    sessionId = null;
+    startedAt = null;
+    lastResult = null;
+    moveHistory = [];
 
-    let previous = -1;
-
-    for (let i = 0; i < n * n * 40; i++) {
-        const gap = grid.indexOf(0);
-        const row = Math.floor(gap / n);
-        const col = gap % n;
-
-        const options = [];
-
-        if (row > 0) options.push(gap - n);
-        if (row < n - 1) options.push(gap + n);
-        if (col > 0) options.push(gap - 1);
-        if (col < n - 1) options.push(gap + 1);
-
-        const available = options.filter(
-            p => p !== previous
-        );
-
-        const chosen = available[
-            Math.floor(Math.random() * available.length)
-        ];
-
-        [grid[gap], grid[chosen]] =
-            [grid[chosen], grid[gap]];
-
-        previous = gap;
-    }
-
+    grid = [];
     moves = 0;
     secs = timeLimits[n];
-    won = false;
-    lastResult = null;
 
     $('m').textContent = '0';
     $('t').textContent = formatTime(secs);
@@ -184,12 +173,72 @@ function shuffle() {
     updateBest();
 
     $('msg').textContent =
-        'You have ' + formatTime(secs) +
-        ' to solve this puzzle. Good luck!';
+        'Generating a new puzzle...';
 
     $('leaderboardMessage').textContent = '';
 
-    render();
+    $('board').innerHTML = '';
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            'start-game',
+            {
+                body: {
+                    board_size: n
+                }
+            }
+        );
+
+        if (error) throw error;
+
+        if (data?.error || !data?.success) {
+            throw new Error(
+                data?.error || 'Could not start the game.'
+            );
+        }
+
+        if (
+            data.board_size !== n ||
+            !Array.isArray(data.initial_board) ||
+            data.initial_board.length !== n * n
+        ) {
+            throw new Error('Invalid puzzle received from server.');
+        }
+
+        sessionId = data.session_id;
+        grid = [...data.initial_board];
+        startedAt = new Date(data.started_at).getTime();
+
+        if (
+            !sessionId ||
+            !Number.isFinite(startedAt)
+        ) {
+            throw new Error('Invalid game session.');
+        }
+
+        moves = 0;
+        moveHistory = [];
+        won = false;
+        lastResult = null;
+
+        $('msg').textContent =
+            'You have ' + formatTime(timeLimits[n]) +
+            ' to solve this puzzle. Good luck!';
+
+        render();
+
+        // The timer begins when the server creates the puzzle.
+        startTimer();
+
+    } catch (error) {
+        console.error('Puzzle creation error:', error);
+
+        won = true;
+
+        $('msg').textContent =
+            'Could not start the puzzle. Please check your connection and try again.';
+    }
+
     renderLeaderboard();
 }
 
@@ -251,11 +300,16 @@ function render() {
 }
 
 // ========================================
-// MOVE TILE
+// MOVE TILE AND RECORD IT
 // ========================================
 
 function makeMove(from, gap) {
-    if (won) return;
+    if (won || !sessionId) return;
+
+    // Record the tile value before moving it.
+    const movedTile = grid[from];
+
+    moveHistory.push(movedTile);
 
     [grid[from], grid[gap]] =
         [grid[gap], grid[from]];
@@ -264,7 +318,6 @@ function makeMove(from, gap) {
 
     $('m').textContent = moves;
 
-    startTimer();
     render();
 
     if (isSolved()) {
@@ -277,7 +330,7 @@ function makeMove(from, gap) {
 // ========================================
 
 function clickTile(value) {
-    if (won) return;
+    if (won || !sessionId) return;
 
     const tileIndex = grid.indexOf(value);
     const gap = grid.indexOf(0);
@@ -318,7 +371,7 @@ function clickTile(value) {
 // ========================================
 
 function keyboardMove(key) {
-    if (won) return;
+    if (won || !sessionId) return;
 
     const gap = grid.indexOf(0);
 
@@ -403,7 +456,7 @@ async function renderLeaderboard() {
 }
 
 // ========================================
-// ONLINE LEADERBOARD - SAVE SCORE
+// SAVE VERIFIED SCORE
 // ========================================
 
 async function saveLeaderboardScore() {
@@ -429,46 +482,64 @@ async function saveLeaderboardScore() {
         return;
     }
 
-    if (
-        !Number.isInteger(lastResult.time) ||
-        lastResult.time <= 0 ||
-        !Number.isInteger(lastResult.moves) ||
-        lastResult.moves <= 0
-    ) {
+    if (!/^[a-zA-Z0-9 -]{1,16}$/.test(name)) {
         message.textContent =
-            'This result is not valid.';
+            'Use only letters, numbers, spaces or hyphens.';
         return;
     }
 
-    const resultToSave = {
-        player_name: name,
-        board_size: n,
-        completion_time: lastResult.time,
-        moves: lastResult.moves
-    };
-
     saveButton.disabled = true;
-    saveButton.textContent = 'Submitting...';
+    saveButton.textContent = 'Verifying...';
 
     message.textContent =
-        'Submitting your score to the online leaderboard...';
+        'Checking your moves and verifying your result...';
 
     try {
         const { data, error } = await supabaseClient.functions.invoke(
-    'submit-score',
-    {
-        body: resultToSave
-    }
-);
+            'verify-game',
+            {
+                body: {
+                    session_id: lastResult.sessionId,
+                    player_name: name,
+                    moves: lastResult.moveHistory
+                }
+            }
+        );
 
-if (error) throw error;
+        if (error) throw error;
 
-if (data?.error) {
-    throw new Error(data.error);
-}
+        if (data?.error || !data?.success) {
+            throw new Error(
+                data?.error || 'Your score could not be verified.'
+            );
+        }
+
+        const verifiedTime = data.completion_time;
+
+        // Save personal best only after server verification.
+        const previousBest = getBest();
+
+        if (
+            previousBest === null ||
+            verifiedTime < previousBest
+        ) {
+            try {
+                localStorage.setItem(
+                    bestKey(),
+                    verifiedTime
+                );
+            } catch (e) {}
+
+            updateBest();
+        }
 
         message.textContent =
-            'Success! Your score is now on the global leaderboard.';
+            'Verified! Your score is now on the global leaderboard.';
+
+        $('msg').textContent =
+            'Congratulations! Your verified time is ' +
+            formatTime(verifiedTime) +
+            ' with ' + data.moves + ' moves!';
 
         $('playerName').value = '';
 
@@ -477,10 +548,11 @@ if (data?.error) {
         await renderLeaderboard();
 
     } catch (error) {
-        console.error('Score submission error:', error);
+        console.error('Score verification error:', error);
 
         message.textContent =
-            'Could not submit your score. Please try again.';
+            error.message ||
+            'Could not verify your score. Please try again.';
     } finally {
         saveButton.disabled = false;
         saveButton.textContent = 'Save Result';
@@ -499,40 +571,25 @@ function win() {
     clearInterval(tick);
     tick = null;
 
-    const completionTime = timeLimits[n] - secs;
+    const completionTime = Math.max(
+        1,
+        Math.floor((Date.now() - startedAt) / 1000)
+    );
 
     lastResult = {
+        sessionId: sessionId,
         time: completionTime,
-        moves: moves
+        moves: moves,
+        moveHistory: [...moveHistory]
     };
 
-    const previousBest = getBest();
-
-    let message =
+    $('msg').textContent =
         'Congratulations! You solved it in ' +
         formatTime(completionTime) +
         ' and ' + moves + ' moves!';
 
-    if (
-        previousBest === null ||
-        completionTime < previousBest
-    ) {
-        try {
-            localStorage.setItem(
-                bestKey(),
-                completionTime
-            );
-        } catch (e) {}
-
-        updateBest();
-
-        message += ' New personal best!';
-    }
-
-    $('msg').textContent = message;
-
     $('leaderboardMessage').textContent =
-        'Enter your name to submit your score online!';
+        'Enter your name and click Save Result to verify your score.';
 }
 
 // ========================================
@@ -548,6 +605,7 @@ function lose() {
     tick = null;
 
     secs = 0;
+    lastResult = null;
 
     $('t').textContent = '0:00';
 
