@@ -454,11 +454,18 @@ async function saveLeaderboardScore() {
         'Submitting your score to the online leaderboard...';
 
     try {
-        const { error } = await supabaseClient
-            .from('leaderboard')
-            .insert([resultToSave]);
+        const { data, error } = await supabaseClient.functions.invoke(
+    'submit-score',
+    {
+        body: resultToSave
+    }
+);
 
-        if (error) throw error;
+if (error) throw error;
+
+if (data?.error) {
+    throw new Error(data.error);
+}
 
         message.textContent =
             'Success! Your score is now on the global leaderboard.';
