@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slide Puzzle</title>
+<meta name="claude:search" content="A sliding tile puzzle game, like the classic 15-puzzle. Slide numbered tiles into order using clicks, taps or arrow keys. Choose 3x3, 4x4 or 5x5, and track moves, time and best results. Wooden tray look.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#f3e3c7;--ink:#4a2c14;--tray:#8a5a33;--tile:#f9c24d;--tile2:#e8a72a;--ok:#4f9a4a;--btn:#fff6e4;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#241810;--ink:#f6e5cc;--tray:#5a3a20;--tile:#d9992b;--tile2:#b97d17;--ok:#7bc676;--btn:#3a271a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#241810;--ink:#f6e5cc;--tray:#5a3a20;--tile:#d9992b;--tile2:#b97d17;--ok:#7bc676;--btn:#3a271a}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px Fredoka,system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:16px;text-align:center}
+h1{font-weight:700;font-size:38px;margin:0 0 8px}
+.row{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.stats{justify-content:space-between;font-weight:700}
+button{font:700 16px Fredoka,system-ui,sans-serif;background:var(--btn);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+#board{position:relative;width:100%;aspect-ratio:1;background:var(--tray);border-radius:14px;padding:8px;margin:8px 0}
+.t{position:absolute;display:grid;place-items:center;background:var(--tile);color:var(--ink);border:0;border-radius:10px;box-shadow:0 4px 0 var(--tile2);font:700 clamp(20px,7vw,34px) Fredoka,system-ui,sans-serif;padding:0;transition:left .12s,top .12s}
+.t.ok{background:var(--ok);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#msg{min-height:1.6em;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Slide Puzzle</h1>
+<div class="row" id="sizes" role="group" aria-label="Board size"></div>
+<div class="row stats"><span>Moves: <span id="m">0</span></span><span>Time: <span id="t">0:00</span></span><span>Best: <span id="b">-</span></span></div>
+<div id="board" aria-label="Puzzle board"></div>
+<p id="msg" aria-live="polite">Slide the tiles into order, 1 to the end.</p>
+<button id="new">Shuffle</button>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let n=4,grid,moves,secs,tick,won;
+const bestKey=()=>'slideBest'+n;
+function getBest(){try{return localStorage.getItem(bestKey())}catch(e){return null}}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+
+function build(){
+  const sz=$('sizes');sz.innerHTML='';
+  [3,4,5].forEach(k=>{const b=document.createElement('button');b.textContent=k+'×'+k;b.setAttribute('aria-pressed',k==n);b.onclick=()=>{n=k;build();shuffle()};sz.appendChild(b)});
+  const bd=$('board');bd.innerHTML='';
+  for(let v=1;v<n*n;v++){const b=document.createElement('button');b.className='t';b.textContent=v;b.dataset.v=v;b.setAttribute('aria-label','Tile '+v);b.onclick=()=>clickTile(v);bd.appendChild(b)}
+}
+function shuffle(){
+  grid=[...Array(n*n).keys()].map(i=>(i+1)%(n*n)); // 0 is the gap, last cell
+  let prev=-1;
+  for(let i=0;i<n*n*30;i++){
+    const g=grid.indexOf(0),r=g/n|0,c=g%n,opts=[];
+    if(r>0)opts.push(g-n);if(r<n-1)opts.push(g+n);if(c>0)opts.push(g-1);if(c<n-1)opts.push(g+1);
+    const ch=opts.filter(o=>o!=prev),p=ch[Math.random()*ch.length|0];
+    [grid[g],grid[p]]=[grid[p],grid[g]];prev=g;
+  }
+  if(solved())return shuffle();
+  moves=0;secs=0;won=false;clearInterval(tick);tick=null;
+  $('m').textContent=0;$('t').textContent='0:00';$('b').textContent=getBest()?getBest()+' moves':'-';
+  $('msg').textContent='Slide the tiles into order, 1 to the end.';
+  render();
+}
+function solved(){return grid.every((v,i)=>v==(i+1)%(n*n))}
+function render(){
+  const pct=100/n;
+  document.querySelectorAll('.t').forEach(el=>{
+    const v=+el.dataset.v,i=grid.indexOf(v),r=i/n|0,c=i%n;
+    el.style.cssText=`left:calc(8px + (100% - 16px)*${c/n});top:calc(8px + (100% - 16px)*${r/n});width:calc((100% - 16px)/${n} - 4px);height:calc((100% - 16px)/${n} - 4px);margin:2px`;
+    el.classList.toggle('ok',v==i+1);
+  });
+}
+function move(p){
+  if(won)return;
+  const g=grid.indexOf(0);
+  [grid[g],grid[p]]=[grid[p],grid[g]];
+  $('m').textContent=++moves;
+  if(!tick)tick=setInterval(()=>$('t').textContent=fmt(++secs),1000);
+  render();
+  if(solved())win();
+}
+function clickTile(v){
+  const i=grid.indexOf(v),g=grid.indexOf(0),ri=i/n|0,rg=g/n|0,ci=i%n,cg=g%n;
+  if(ri==rg){ // slide a whole row toward the gap
+    const step=cg>ci?1:-1;for(let p=g;p!=i;p-=step)slideInto(p,p-step)
+  }else if(ci==cg){
+    const step=rg>ri?n:-n;for(let p=g;p!=i;p-=step)slideInto(p,p-step)
+  }
+}
+function slideInto(gap,from){move2(gap,from)}
+function move2(gap,from){
+  if(won)return;
+  [grid[gap],grid[from]]=[grid[from],grid[gap]];
+  $('m').textContent=++moves;
+  if(!tick)tick=setInterval(()=>$('t').textContent=fmt(++secs),1000);
+  render();
+  if(solved())win();
+}
+function win(){
+  won=true;clearInterval(tick);tick=null;
+  let b=+getBest()||Infinity,msg='Solved in '+moves+' moves and '+fmt(secs)+'.';
+  if(moves<b){try{localStorage.setItem(bestKey(),moves)}catch(e){}$('b').textContent=moves+' moves';msg+=' New best!'}
+  $('msg').textContent=msg;
+}
+addEventListener('keydown',e=>{
+  const k={ArrowUp:1,ArrowDown:-1,ArrowLeft:n,ArrowRight:-n}[e.key];
+  if(!k)return;e.preventDefault();
+  const g=grid.indexOf(0);let p;
+  // Arrow moves the tile in that direction into the gap
+  if(e.key=='ArrowUp'&&g+n<n*n)p=g+n;
+  if(e.key=='ArrowDown'&&g-n>=0)p=g-n;
+  if(e.key=='ArrowLeft'&&g%n<n-1)p=g+1;
+  if(e.key=='ArrowRight'&&g%n>0)p=g-1;
+  if(p!=null)move(p);
+});
+$('new').onclick=shuffle;
+build();shuffle();
+</script>
+</body>
+</html>
