@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -31,25 +32,76 @@
 
     <link rel="stylesheet" href="style.css">
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoGame",
-  "name": "PuzzleRush",
-  "url": "https://george194-stack.github.io/PuzzleRush/",
-  "description": "Play free online sliding number puzzles. Choose Easy 3x3, Medium 4x4 or Hard 5x5 and challenge your mind.",
-  "genre": "Puzzle",
-  "gamePlatform": "Web browser",
-  "applicationCategory": "Game",
-  "operatingSystem": "Any",
-  "playMode": "SinglePlayer",
-  "image": "https://george194-stack.github.io/PuzzleRush/preview.png",
-  "author": {
-    "@type": "Person",
-    "name": "PuzzleRush Developer"
-  }
-}
-</script>
+    <!-- VideoGame Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "PuzzleRush",
+      "url": "https://george194-stack.github.io/PuzzleRush/",
+      "description": "Play free online sliding number puzzles. Choose Easy 3x3, Medium 4x4 or Hard 5x5 and challenge your mind.",
+      "genre": "Puzzle",
+      "gamePlatform": "Web browser",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "playMode": "SinglePlayer",
+      "image": "https://george194-stack.github.io/PuzzleRush/preview.png",
+      "author": {
+        "@type": "Person",
+        "name": "PuzzleRush Developer"
+      }
+    }
+    </script>
+
+    <!-- FAQ Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is PuzzleRush?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PuzzleRush is a free online sliding number puzzle game where you arrange numbered tiles in the correct order to complete the puzzle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is PuzzleRush free to play?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! PuzzleRush is completely free to play online."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I play PuzzleRush?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Move the numbered tiles into the empty space until all numbers are arranged in the correct order. Complete the puzzle before the timer runs out."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What difficulty levels are available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PuzzleRush offers three difficulty levels: Easy with a 3x3 board, Medium with a 4x4 board, and Hard with a 5x5 board."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play PuzzleRush on my phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! PuzzleRush is designed to work on desktop computers, tablets, and mobile phones."
+          }
+        }
+      ]
+    }
+    </script>
 
 </head>
 
@@ -62,6 +114,7 @@
             <a href="#home">Home</a>
             <a href="#features">Features</a>
             <a href="#about">About</a>
+            <a href="#faq">FAQ</a>
             <a href="game.html" class="nav-button">Play Now</a>
         </nav>
     </header>
@@ -182,35 +235,37 @@
 
         </section>
 
-<section class="faq" id="faq">
-    <h2>Frequently Asked Questions</h2>
+        <!-- FAQ Section -->
+        <section class="faq" id="faq">
 
-    <div class="faq-item">
-        <h3>What is PuzzleRush?</h3>
-        <p>PuzzleRush is a free online sliding number puzzle game where you arrange numbered tiles in the correct order to complete the puzzle.</p>
-    </div>
+            <h2>Frequently Asked Questions</h2>
 
-    <div class="faq-item">
-        <h3>Is PuzzleRush free to play?</h3>
-        <p>Yes! PuzzleRush is completely free to play online.</p>
-    </div>
+            <div class="faq-item">
+                <h3>What is PuzzleRush?</h3>
+                <p>PuzzleRush is a free online sliding number puzzle game where you arrange numbered tiles in the correct order to complete the puzzle.</p>
+            </div>
 
-    <div class="faq-item">
-        <h3>How do I play PuzzleRush?</h3>
-        <p>Move the numbered tiles into the empty space until all numbers are arranged in the correct order. Complete the puzzle before the timer runs out.</p>
-    </div>
+            <div class="faq-item">
+                <h3>Is PuzzleRush free to play?</h3>
+                <p>Yes! PuzzleRush is completely free to play online.</p>
+            </div>
 
-    <div class="faq-item">
-        <h3>What difficulty levels are available?</h3>
-        <p>PuzzleRush offers three difficulty levels: Easy with a 3x3 board, Medium with a 4x4 board, and Hard with a 5x5 board.</p>
-    </div>
+            <div class="faq-item">
+                <h3>How do I play PuzzleRush?</h3>
+                <p>Move the numbered tiles into the empty space until all numbers are arranged in the correct order. Complete the puzzle before the timer runs out.</p>
+            </div>
 
-    <div class="faq-item">
-        <h3>Can I play PuzzleRush on my phone?</h3>
-        <p>Yes! PuzzleRush is designed to work on desktop computers, tablets, and mobile phones.</p>
-    </div>
-</section>
+            <div class="faq-item">
+                <h3>What difficulty levels are available?</h3>
+                <p>PuzzleRush offers three difficulty levels: Easy with a 3x3 board, Medium with a 4x4 board, and Hard with a 5x5 board.</p>
+            </div>
 
+            <div class="faq-item">
+                <h3>Can I play PuzzleRush on my phone?</h3>
+                <p>Yes! PuzzleRush is designed to work on desktop computers, tablets, and mobile phones.</p>
+            </div>
+
+        </section>
 
     </main>
 
