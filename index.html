@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Slide Puzzle</title>
-<meta name="claude:search" content="A sliding tile puzzle game, like the classic 15-puzzle. Slide numbered tiles into order using clicks, taps or arrow keys. Choose 3x3, 4x4 or 5x5, and track moves, time and best results. Wooden tray look.">
+<title>PuzzleRush – Free Online Sliding Puzzle Game</title>
+<meta name="description" content="Play PuzzleRush, a free online sliding number puzzle. Choose 3×3, 4×4 or 5×5, beat your best score, and challenge your brain.">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;color-scheme:light;--bg:#f3e3c7;--ink:#4a2c14;--tray:#8a5a33;--tile:#f9c24d;--tile2:#e8a72a;--ok:#4f9a4a;--btn:#fff6e4;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -24,14 +24,16 @@ button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
 .t.ok{background:var(--ok);box-shadow:0 4px 0 rgba(0,0,0,.25)}
 #msg{min-height:1.6em;font-weight:700}
 </style>
+  <meta name="theme-color" content="#f3e3c7">
 </head>
 <body>
 <main>
-<h1>Slide Puzzle</h1>
+<h1>PuzzleRush</h1>
+<p style="margin:0 0 10px;font-weight:700">Slide. Think. Conquer.</p>
 <div class="row" id="sizes" role="group" aria-label="Board size"></div>
 <div class="row stats"><span>Moves: <span id="m">0</span></span><span>Time: <span id="t">0:00</span></span><span>Best: <span id="b">-</span></span></div>
 <div id="board" aria-label="Puzzle board"></div>
-<p id="msg" aria-live="polite">Slide the tiles into order, 1 to the end.</p>
+<p id="msg" aria-live="polite">Welcome to PuzzleRush! Slide the tiles into order, 1 to the end.</p>
 <button id="new">Shuffle</button>
 </main>
 <script>
@@ -59,7 +61,7 @@ function shuffle(){
   if(solved())return shuffle();
   moves=0;secs=0;won=false;clearInterval(tick);tick=null;
   $('m').textContent=0;$('t').textContent='0:00';$('b').textContent=getBest()?getBest()+' moves':'-';
-  $('msg').textContent='Slide the tiles into order, 1 to the end.';
+  $('msg').textContent='Welcome to PuzzleRush! Slide the tiles into order, 1 to the end.';
   render();
 }
 function solved(){return grid.every((v,i)=>v==(i+1)%(n*n))}
