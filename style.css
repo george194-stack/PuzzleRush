@@ -1,14 +1,15 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
     --background: #0b0d17;
     --surface: #141827;
     --surface-light: #1c2235;
-    --primary: #8b5cf6;
-    --secondary: #3b82f6;
+    --primary: #7c3aed;
+    --secondary: #2563eb;
     --accent: #f59e0b;
     --text: #f8fafc;
-    --muted: #9ca3af;
+    --muted: #b8c0d4;
 }
 
 * {
@@ -90,7 +91,7 @@ a {
 }
 
 .tagline {
-    color: #a78bfa;
+    color: #c4b5fd;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 3px;
@@ -104,7 +105,7 @@ a {
 }
 
 .hero h1 span {
-    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    background: linear-gradient(90deg, #c4b5fd, #93c5fd);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -181,14 +182,14 @@ a {
     justify-content: center;
     align-items: center;
     border-radius: 12px;
-    background: linear-gradient(135deg, #7c3aed, #3b82f6);
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
     font-size: 30px;
     font-weight: 800;
 }
 
 .puzzle-preview .empty {
     background: #252b3d;
-    border: 2px dashed #4b5563;
+    border: 2px dashed #64748b;
 }
 
 /* Features */
@@ -353,7 +354,7 @@ footer {
 }
 
 .game-heading h1 span {
-    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    background: linear-gradient(90deg, #c4b5fd, #93c5fd);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -382,25 +383,35 @@ footer {
 
 .difficulty-buttons {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .difficulty-button {
-    padding: 10px 20px;
-    border: 1px solid #343b52;
+    padding: 12px 14px;
+    border: 1px solid #47516b;
     border-radius: 9px;
     background: var(--surface-light);
     color: var(--text);
     font: inherit;
+    font-size: 12px;
     font-weight: 700;
+    letter-spacing: 0.3px;
     cursor: pointer;
+    transition: 0.25s;
+}
+
+.difficulty-button:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
 }
 
 .difficulty-button[aria-pressed="true"] {
     background: var(--primary);
     border-color: var(--primary);
     color: white;
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.3);
 }
 
 .game-stats {
@@ -445,7 +456,7 @@ footer {
     min-width: 0;
     border: none;
     border-radius: 10px;
-    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
     color: white;
     font-size: clamp(19px, 5vw, 34px);
     font-weight: 800;
@@ -459,17 +470,17 @@ footer {
 }
 
 .game-tile:focus-visible {
-    outline: 3px solid #f59e0b;
+    outline: 3px solid #fbbf24;
     outline-offset: 2px;
 }
 
 .game-tile.correct-tile {
-    background: linear-gradient(135deg, #16a34a, #059669);
+    background: linear-gradient(135deg, #15803d, #047857);
 }
 
 .empty-tile {
     background: #20263a;
-    border: 2px dashed #414b68;
+    border: 2px dashed #64748b;
     border-radius: 10px;
 }
 
@@ -478,7 +489,7 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #c4b5fd;
+    color: #d8ccff;
     font-weight: 600;
     margin: 18px 0;
 }
@@ -510,7 +521,7 @@ footer {
 .back-home {
     display: inline-block;
     margin-top: 30px;
-    color: #a78bfa;
+    color: #c4b5fd;
     font-weight: 700;
 }
 
@@ -548,40 +559,17 @@ footer {
 /* Countdown warning effects */
 
 .stat-box strong.timer-warning {
-    color: #f59e0b;
+    color: #fbbf24;
 }
 
 .stat-box strong.timer-danger {
-    color: #ef4444;
+    color: #f87171;
     animation: timerPulse 0.7s infinite alternate;
 }
 
 @keyframes timerPulse {
     from { opacity: 1; }
     to { opacity: 0.45; }
-}
-
-.difficulty-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-}
-
-.difficulty-button {
-    font-size: 12px;
-    letter-spacing: 0.3px;
-    padding: 12px 14px;
-    transition: 0.25s;
-}
-
-.difficulty-button:hover {
-    transform: translateY(-3px);
-    border-color: var(--primary);
-}
-
-.difficulty-button[aria-pressed="true"] {
-    box-shadow: 0 0 18px rgba(139, 92, 246, 0.3);
 }
 
 /* PUZZLERUSH LEADERBOARD */
@@ -617,10 +605,14 @@ footer {
     min-width: 0;
     padding: 12px;
     background: var(--surface-light);
-    border: 1px solid #343b52;
+    border: 1px solid #47516b;
     border-radius: 9px;
     color: white;
     font: inherit;
+}
+
+.leaderboard-entry input::placeholder {
+    color: #b8c0d4;
 }
 
 .leaderboard-entry button {
@@ -649,7 +641,7 @@ footer {
 
 #leaderboardMessage {
     min-height: 20px;
-    color: #a78bfa;
+    color: #c4b5fd;
 }
 
 @media (max-width: 420px) {
@@ -659,6 +651,7 @@ footer {
 }
 
 /* FAQ Section */
+
 .faq {
     max-width: 900px;
     margin: 70px auto;
@@ -674,20 +667,20 @@ footer {
 
 .faq-item {
     background: #151827;
-    border: 1px solid #292e43;
+    border: 1px solid #47516b;
     border-radius: 12px;
     padding: 22px;
     margin-bottom: 16px;
 }
 
 .faq-item h3 {
-    color: #8b9cff;
+    color: #c4b5fd;
     font-size: 1.1rem;
     margin-bottom: 10px;
 }
 
 .faq-item p {
-    color: #c4c8d8;
+    color: #d1d5e0;
     line-height: 1.7;
     margin: 0;
 }
@@ -704,14 +697,15 @@ footer {
 }
 
 /* How to Play Section */
+
 .how-to-play {
     max-width: 900px;
     margin: 70px auto;
     padding: 30px;
     background: #111525;
-    border: 1px solid #292e43;
+    border: 1px solid #47516b;
     border-radius: 16px;
-    color: #c4c8d8;
+    color: #d1d5e0;
     line-height: 1.8;
 }
 
@@ -723,7 +717,7 @@ footer {
 }
 
 .how-to-play h3 {
-    color: #8b9cff;
+    color: #c4b5fd;
     font-size: 1.3rem;
     margin-top: 30px;
     margin-bottom: 12px;
@@ -753,7 +747,7 @@ footer {
     background: #151827;
     padding: 20px;
     border-radius: 12px;
-    border: 1px solid #292e43;
+    border: 1px solid #47516b;
 }
 
 .difficulty-info h4:not(:first-child) {
@@ -772,13 +766,14 @@ footer {
 }
 
 /* Play PuzzleRush Call to Action */
+
 .play-cta {
     max-width: 900px;
     margin: 45px auto;
     padding: 40px 25px;
     text-align: center;
     background: linear-gradient(135deg, #151b35, #111525);
-    border: 1px solid #343d68;
+    border: 1px solid #47516b;
     border-radius: 16px;
 }
 
@@ -789,7 +784,7 @@ footer {
 }
 
 .play-cta p {
-    color: #c4c8d8;
+    color: #d1d5e0;
     line-height: 1.7;
     margin-bottom: 25px;
 }
@@ -797,7 +792,7 @@ footer {
 .play-cta-button {
     display: inline-block;
     padding: 14px 28px;
-    background: #687cff;
+    background: #5368e8;
     color: #ffffff;
     text-decoration: none;
     font-weight: bold;
@@ -806,7 +801,7 @@ footer {
 }
 
 .play-cta-button:hover {
-    background: #8291ff;
+    background: #4357d4;
     transform: translateY(-3px);
 }
 
@@ -819,4 +814,13 @@ footer {
     .play-cta h2 {
         font-size: 1.5rem;
     }
+}
+
+/* Keyboard focus visibility */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 3px;
 }
