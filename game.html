@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d17">
+    <title>Play PuzzleRush | Sliding Number Puzzle</title>
+    <meta name="description" content="Play PuzzleRush online. Choose 3x3, 4x4 or 5x5 and challenge yourself with a sliding number puzzle.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">🧩 PuzzleRush</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="game.html" class="nav-button">Play Game</a>
+    </nav>
+</header>
+
+<main class="game-page">
+
+    <section class="game-heading">
+        <span class="tagline">THE CHALLENGE STARTS HERE</span>
+        <h1>Sliding <span>Puzzle</span></h1>
+        <p>Arrange the numbers in the correct order. Think smart and beat your record!</p>
+    </section>
+
+    <section class="game-panel">
+
+        <div class="difficulty">
+            <h2>Choose Difficulty</h2>
+            <div class="difficulty-buttons" id="sizes"></div>
+        </div>
+
+        <div class="game-stats">
+            <div class="stat-box">
+                <span>Moves</span>
+                <strong id="m">0</strong>
+            </div>
+
+            <div class="stat-box">
+                <span>Time Left</span>
+                <strong id="t">0:00</strong>
+            </div>
+
+            <div class="stat-box">
+                <span>Best Time</span>
+                <strong id="b">-</strong>
+            </div>
+        </div>
+
+        <div id="board" class="game-board" aria-label="Sliding puzzle board"></div>
+
+        <p id="msg" class="game-message" aria-live="polite">
+            Welcome! Slide the tiles into order, starting with 1.
+        </p>
+
+        <button id="new" class="shuffle-button">↻ Shuffle Puzzle</button>
+
+        <p class="game-help">
+            Click a tile in the same row or column as the empty space.
+            You can also use your keyboard arrow keys.
+        </p>
+
+    </section>
+
+<section class="leaderboard">
+    <h2>🏆 Top Players</h2>
+    <p>Fastest completion times for this difficulty</p>
+
+    <div class="leaderboard-entry">
+        <input
+            type="text"
+            id="playerName"
+            placeholder="Enter your player name"
+            maxlength="16"
+            autocomplete="off"
+        >
+        <button id="saveScore">Save Result</button>
+    </div>
+
+    <ol id="leaderboardList"></ol>
+    <p id="leaderboardMessage" aria-live="polite"></p>
+</section>
+
+
+    <a href="index.html" class="back-home">← Back to Homepage</a>
+
+</main>
+
+<footer>
+    <p>© 2026 PuzzleRush. All rights reserved.</p>
+    <p>Slide. Think. Conquer.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="game.js"></script>
+</body>
+</html>
