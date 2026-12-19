@@ -657,3 +657,48 @@ footer {
         flex-direction: column;
     }
 }
+
+/* FAQ Section */
+.faq {
+    max-width: 900px;
+    margin: 70px auto;
+    padding: 30px;
+}
+
+.faq h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 35px;
+    color: #ffffff;
+}
+
+.faq-item {
+    background: #151827;
+    border: 1px solid #292e43;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 16px;
+}
+
+.faq-item h3 {
+    color: #8b9cff;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.faq-item p {
+    color: #c4c8d8;
+    line-height: 1.7;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .faq {
+        padding: 20px;
+        margin: 40px auto;
+    }
+
+    .faq h2 {
+        font-size: 1.6rem;
+    }
+}
