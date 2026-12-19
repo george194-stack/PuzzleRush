@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://george194-stack.github.io/PuzzleRush/sitemap.xml
